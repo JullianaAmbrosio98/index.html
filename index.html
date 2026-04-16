@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Roleta Naxos</title>
+
+<style>
+  body {
+    text-align: center;
+    font-family: Arial;
+    background: #f7f7f7;
+  }
+
+  h2 {
+    margin-top: 40px;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+
+  #resultado {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<h2>Gire a roleta Naxos 🎯</h2>
+<button onclick="girar()">Girar</button>
+
+<p id="resultado"></p>
+
+<script>
+  let spins = localStorage.getItem("spins") || 0;
+  spins = parseInt(spins);
+
+  function girar() {
+    spins++;
+    localStorage.setItem("spins", spins);
+
+    let premio;
+
+    // 🎯 lógica de controle
+    if (spins >= 6) {
+      premio = "Parabéns, você ganhou uma joia Naxos! 💎";
+    } else if (spins >= 4) {
+      premio = "40% de desconto";
+    } else {
+      let premios = [
+        "10% de desconto",
+        "20% de desconto",
+        "40% de desconto",
+        "Parabéns, você ganhou uma joia Naxos! 💎"
+      ];
+
+      premio = premios[Math.floor(Math.random() * premios.length)];
+    }
+
+    document.getElementById("resultado").innerText =
+      "Resultado: " + premio;
+  }
+</script>
+
+</body>
+</html>
